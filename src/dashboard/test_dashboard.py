@@ -77,11 +77,22 @@ def test_dashboard():
     assert len(data["communities"]) >= 10
     print(f"[PASS] /api/communities verified: {len(data['communities'])} communities.")
 
-    # 7. Test /api/figures/{figure_name}
-    res = client.get("/api/figures/fig1_degree_distribution.png")
-    assert res.status_code == 200
-    assert len(res.content) > 1000
-    print(f"[PASS] /api/figures/fig1_degree_distribution.png verified ({len(res.content):,} bytes).")
+    # 7. Test /api/figures/{figure_name} (All 7 publication evaluation figures)
+    publication_figures = [
+        "fig1_pipeline_architecture.png",
+        "fig2_collaboration_network_topology.png",
+        "fig3_degree_and_weight_distributions.png",
+        "fig4_community_structure_topics.png",
+        "fig5_link_prediction_roc_pr.png",
+        "fig6_ablation_weights_grid.png",
+        "fig7_ego_network_case_study.png"
+    ]
+    for fig_name in publication_figures:
+        res = client.get(f"/api/figures/{fig_name}")
+        assert res.status_code == 200, f"Expected 200 for {fig_name}, got {res.status_code}"
+        assert len(res.content) > 10000, f"Figure {fig_name} content too small: {len(res.content)}"
+        assert res.headers["content-type"].startswith("image/"), f"Invalid content-type for {fig_name}"
+    print(f"[PASS] All {len(publication_figures)} publication evaluation figures verified (Status 200 OK, full image binary payloads).")
 
     # 7b. Test /api/figures security against traversal / missing figures
     res_404 = client.get("/api/figures/nonexistent_fig.png")
