@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "~/.gemini/antigravity/skills",
+      "include_only": [
+        "3d-web-experience",
+        "threejs-skills",
+        "ui-ux-pro-max",
+        "react-ui-patterns"
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ def get_free_port(preferred_port=8000):
                 continue
     return preferred_port
 
-if __name__ == "__main__":
+def main():
     port = get_free_port(8000)
     url = f"http://127.0.0.1:{port}"
     print("=" * 64)
@@ -37,3 +37,6 @@ if __name__ == "__main__":
     except Exception:
         pass
     uvicorn.run(app, host="127.0.0.1", port=port)
+
+if __name__ == "__main__":
+    main()
